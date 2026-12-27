@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VhalxWalled — Demo &amp; Simulasi E-Wallet</title>
+  <meta
+    name="description"
+    content="VhalxWalled adalah prototipe dan simulasi antarmuka e-wallet berbasis web untuk tujuan demo dan pembelajaran UI. Semua saldo dan transaksi adalah data fiktif."
+  />
+  <meta name="theme-color" content="#0f4c45" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4c45'/%3E%3Cpath d='M18 22l14 24 14-24h-7.5L32 34.5 25.5 22H18z' fill='%2334d399'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <!-- Persistent clear simulation disclaimer -->
+  <div class="demo-banner" role="status" aria-live="polite">
+    <div class="demo-banner-inner">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <strong>MODE SIMULASI / DEMO</strong> — Seluruh saldo, transaksi, dan akun di
+        <strong>VhalxWalled</strong> adalah data fiktif, bukan uang atau layanan keuangan asli.
+      </span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VhalxWalled Demo Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M6.5 9.5L16 25L25.5 9.5H20.3L16 16.9L11.7 9.5H6.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">VhalxWalled</span>
+        <span class="badge-demo">DEMO</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          id="btn-notif"
+          class="icon-btn"
+          type="button"
+          aria-label="Lihat notifikasi demo"
+          title="Notifikasi Demo"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0h6Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="notif-dot" id="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <button
+          id="btn-theme"
+          class="icon-btn"
+          type="button"
+          aria-label="Ubah tema terang atau gelap"
+          title="Ubah Tema"
+        >
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button
+          id="btn-reset"
+          class="btn-ghost-sm"
+          type="button"
+          title="Kembalikan saldo dan data simulasi ke awal"
+        >
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-layout">
+    <!-- Left Primary Column -->
+    <div class="col-primary">
+      <!-- Greeting -->
+      <section class="intro-row" aria-label="Salam pengguna demo">
+        <div>
+          <p class="eyebrow">Prototipe E-Wallet &bull; Data Fiktif</p>
+          <h1 class="page-title">Halo, Pengguna Demo</h1>
+        </div>
+        <button id="btn-copy-id" class="id-chip" type="button" title="Salin ID Demo VhalxWalled">
+          <span class="id-chip-label">ID:</span>
+          <span class="id-chip-value" id="wallet-id-text">VW-DEMO-0827-9410</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Hero Wallet Card -->
+      <section class="wallet-card" aria-label="Kartu saldo simulasi VhalxWalled">
+        <div class="wallet-card-bg-shape" aria-hidden="true"></div>
+        <div class="wallet-card-top">
+          <div>
+            <span class="wallet-label">Total Saldo Simulasi</span>
+            <span class="wallet-sub-pill">SALDO FIKTIF &bull; DEMO</span>
+          </div>
+          <button
+            id="btn-toggle-balance"
+            class="wallet-eye-btn"
+            type="button"
+            aria-label="Sembunyikan atau tampilkan saldo"
+            title="Sembunyikan / Tampilkan Saldo"
+          >
+            <svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17.94 17.94A10.1 10.1 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="wallet-balance-row">
+          <div id="balance-display" class="wallet-balance" aria-live="polite">Rp 7.263.742</div>
+        </div>
+
+        <div class="wallet-stats">
+          <div class="wallet-stat">
+            <span class="stat-icon stat-in" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M12 19V5m0 14-6-6m6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="stat-label">Pemasukan Demo</span>
+              <strong id="stat-income" class="stat-value">Rp 0</strong>
+            </div>
+          </div>
+          <div class="wallet-stat-divider" aria-hidden="true"></div>
+          <div class="wallet-stat">
+            <span class="stat-icon stat-out" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M12 5v14m0-14-6 6m6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="stat-label">Pengeluaran Demo</span>
+              <strong id="stat-expense" class="stat-value">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="actions-grid" aria-label="Aksi cepat simulasi">
+        <button id="action-topup" class="action-btn" type="button">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="action-label">Top Up</span>
+        </button>
+
+        <button id="action-transfer" class="action-btn" type="button">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m22 2-7 20-4-9-9-4 20-7Z" stroke-linejoin="round"/>
+              <path d="M22 2 11 13" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="action-label">Transfer</span>
+        </button>
+
+        <button id="action-pay" class="action-btn" type="button">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <path d="M2 10h20M6 15h4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="action-label">Bayar</span>
+        </button>
+
+        <button id="action-receive" class="action-btn" type="button">
+          <span class="action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <span class="action-label">Terima</span>
+        </button>
+      </section>
+
+      <!-- Savings Pockets (Kantong Demo) -->
+      <section class="panel" aria-labelledby="heading-pockets">
+        <div class="panel-header">
+          <div>
+            <h2 id="heading-pockets" class="panel-title">Kantong Target (Demo)</h2>
+            <p class="panel-subtitle">Sisihkan saldo simulasi ke tujuan fiktif</p>
+          </div>
+          <button id="btn-add-pocket" class="btn-soft-sm" type="button">+ Kantong</button>
+        </div>
+        <div id="pockets-list" class="pockets-list"></div>
+      </section>
+    </div>
+
+    <!-- Right Secondary Column -->
+    <div class="col-secondary">
+      <!-- Spending Summary Chart -->
+      <section class="panel" aria-labelledby="heading-summary">
+        <div class="panel-header">
+          <div>
+            <h2 id="heading-summary" class="panel-title">Ringkasan Pengeluaran</h2>
+            <p class="panel-subtitle">Distribusi transaksi keluar simulasi</p>
+          </div>
+          <span class="muted-tag">Fiktif</span>
+        </div>
+        <div id="category-breakdown" class="breakdown-list"></div>
+      </section>
+
+      <!-- Transaction History -->
+      <section class="panel" aria-labelledby="heading-history">
+        <div class="panel-header history-header">
+          <div>
+            <h2 id="heading-history" class="panel-title">Riwayat Transaksi</h2>
+            <p class="panel-subtitle">Klik item untuk melihat bukti simulasi</p>
+          </div>
+          <span id="tx-count" class="muted-tag">0 transaksi</span>
+        </div>
+
+        <div class="history-controls">
+          <div class="search-box">
+            <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="tx-search"
+              type="search"
+              placeholder="Cari transaksi demo..."
+              aria-label="Cari transaksi simulasi"
+            />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter jenis transaksi">
+            <button type="button" class="pill active" data-filter="all">Semua</button>
+            <button type="button" class="pill" data-filter="in">Masuk</button>
+            <button type="button" class="pill" data-filter="out">Keluar</button>
+          </div>
+        </div>
+
+        <div id="tx-list" class="tx-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>VhalxWalled (Demo / Simulasi)</strong> — Proyek antarmuka web fiktif untuk
+        pembelajaran dan portofolio. Aplikasi ini tidak menyimpan uang sungguhan, tidak terhubung ke
+        bank atau dompet digital mana pun, dan seluruh data disimpan secara lokal di browser kamu
+        (<code>localStorage</code>).
+      </p>
+    </div>
+  </footer>
+
+  <!-- Shared Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-demo-tag">SIMULASI / DEMO</span>
+          <h3 id="modal-title" class="modal-title">Judul</h3>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Tutup dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
